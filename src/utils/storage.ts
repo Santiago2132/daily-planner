@@ -1,0 +1,33 @@
+export const STORAGE_KEYS = {
+  TODOS: 'dailyPlanner_todos',
+  NOTES: 'dailyPlanner_notes',
+  SETTINGS: 'dailyPlanner_settings',
+  FOCUS_MODE: 'dailyPlanner_focusMode'
+} as const;
+
+export const storage = {
+  get: <T>(key: string, defaultValue: T): T => {
+    try {
+      const item = localStorage.getItem(key);
+      return item ? JSON.parse(item) : defaultValue;
+    } catch {
+      return defaultValue;
+    }
+  },
+
+  set: <T>(key: string, value: T): void => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.error('Error saving to localStorage:', error);
+    }
+  },
+
+  remove: (key: string): void => {
+    try {
+      localStorage.removeItem(key);
+    } catch (error) {
+      console.error('Error removing from localStorage:', error);
+    }
+  }
+};

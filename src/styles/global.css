@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ff6b35;
+  --secondary: #f7931e;
+  --accent: #ffcd3c;
+  --dark: #1a1a2e;
+  --dark-secondary: #16213e;
+  --bg-gradient: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffcd3c 100%);
+  --focus-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --border: 4px solid #000;
+  --shadow: 8px 8px 0 #000;
+  --shadow-small: 4px 4px 0 #000;
+  --shadow-medium: 6px 6px 0 #000;
+  --border-radius: 20px;
+  --border-radius-small: 10px;
+  --font-family: 'Courier New', monospace;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.focus-mode {
+  background: var(--focus-gradient);
+}
+
+.neo-button {
+  padding: 12px 20px;
+  background: var(--primary);
+  border: 3px solid #000;
+  border-radius: var(--border-radius-small);
+  color: white;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 16px;
+}
+
+.neo-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-small);
+}
+
+.neo-button:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.neo-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: var(--border);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.neo-input {
+  width: 100%;
+  padding: 15px;
+  border: 3px solid #000;
+  border-radius: var(--border-radius-small);
+  font-family: inherit;
+  font-size: 16px;
+  background: #f8f8f8;
+  transition: all 0.2s;
+}
+
+.neo-input:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--primary);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --border-radius: 15px;
+    --border-radius-small: 8px;
+    --border: 3px solid #000;
+    --shadow: 6px 6px 0 #000;
+  }
+}
